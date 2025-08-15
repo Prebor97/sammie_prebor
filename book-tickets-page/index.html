@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Tickets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+        <div class="card shadow-lg p-4 rounded-3" id="book-card">
+            <h2 class="text-center mb-4">Book Tickets</h2>
+            <p class="text-center text-muted mb-4">Select tickets and complete payment step by step.</p>
+            <div id="step-container">
+                <!-- Step 1: Ticket Selection -->
+                <div id="step-1" class="step active">
+                    <h4 class="mb-3">Step 1: Select Tickets</h4>
+                    <p><strong>Event:</strong> Concert Night</p>
+                    <p><strong>Date:</strong> 2025-09-01</p>
+                    <p><strong>Venue:</strong> City Hall</p>
+                    <p><strong>Available Tickets:</strong> <span id="ticket-count">150</span></p>
+                    <div class="mb-3">
+                        <label for="ticket-quantity" class="form-label">Number of Tickets</label>
+                        <input type="number" class="form-control" id="ticket-quantity" min="1" max="150" value="1" required>
+                    </div>
+                    <button id="next-step-1" class="btn btn-primary w-100">Next</button>
+                </div>
+                <!-- Step 2: Payment -->
+                <div id="step-2" class="step">
+                    <h4 class="mb-3">Step 2: Enter Payment Details</h4>
+                    <div class="mb-3">
+                        <label for="card-number" class="form-label">Card Number</label>
+                        <input type="text" class="form-control" id="card-number" placeholder="1234 5678 9012 3456" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="expiry-date" class="form-label">Expiry Date</label>
+                        <input type="month" class="form-control" id="expiry-date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="cvv" class="form-label">CVV</label>
+                        <input type="text" class="form-control" id="cvv" placeholder="123" maxlength="4" required>
+                    </div>
+                    <button id="prev-step-2" class="btn btn-secondary w-100 mb-2">Previous</button>
+                    <button id="next-step-2" class="btn btn-primary w-100">Pay Now</button>
+                </div>
+                <!-- Step 3: Confirmation -->
+                <div id="step-3" class="step">
+                    <h4 class="mb-3">Step 3: Confirmation</h4>
+                    <p>Thank you! Your booking for <span id="confirmed-tickets"></span> tickets has been confirmed.</p>
+                    <p>Details will be sent to your email.</p>
+                    <a href="/dashboard" class="btn btn-success w-100">Go to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
